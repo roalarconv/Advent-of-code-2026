@@ -33,7 +33,7 @@ int main() {
         counts[n]++;
     }
     
-    //insert in priority queue with max size 3
+    //Finding 3 MOST frequent
 
     std::priority_queue<std::pair<int,int>, std::vector<std::pair<int,int>>, std::greater<std::pair<int,int>>> minq;
 
@@ -50,9 +50,31 @@ int main() {
         topThree.push_back(minq.top().second);
         minq.pop();
     }
-    std::cout << "Most frequent elemtns are: " << topThree[0] << ", " << topThree[1] << ", " << topThree[2] << std::endl;
+    std::cout << "Most frequent elements are: " << topThree[0] << ", " << topThree[1] << ", " << topThree[2] << std::endl;
     int prod = topThree[0] * topThree[1] * topThree[2];
     std::cout << "Product: " << prod << std::endl;
+
+    //Finding 3 LEAST frequent
+    std::priority_queue<std::pair<int,int>> maxq;
+
+    for(auto& [num, freq] : counts) {
+        maxq.push({freq,num});
+        //keep only largest 3
+        if(maxq.size() > 3) {
+            maxq.pop();
+        }
+    }
+    
+    std::vector<int> minThree;
+    while(!maxq.empty()) {
+        minThree.push_back(maxq.top().second);
+        maxq.pop();
+    }
+    std::cout << "Least frequent elements are: " << minThree[0] << ", " << minThree[1] << ", " << minThree[2] << std::endl;
+    prod = minThree[0] * minThree[1] * minThree[2];
+    std::cout << "Product: " << prod << std::endl;
+    
+
 
     return 0;
 
