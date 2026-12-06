@@ -6,7 +6,6 @@
 
 bool getData(std::vector<std::string>& barcodes) {
     std::ifstream file("day_4_data.txt");
-    ; //squares map
 
     if(!file.is_open()) {
         std::cerr << "Error: Could not open file." << std::endl;
@@ -17,6 +16,22 @@ bool getData(std::vector<std::string>& barcodes) {
         //for every line, emplace_back to make sure size is appropriate
         barcodes.push_back(line);
 
+    }
+    file.close();
+    return true;
+
+}
+bool getDataPt2(std::string& barcodes) {
+    std::ifstream file("day_4_data.txt");
+
+    if(!file.is_open()) {
+        std::cerr << "Error: Could not open file." << std::endl;
+        return false;
+    }
+    std::string line;
+    while (std::getline(file,line)) {
+        //for every line, emplace_back to make sure size is appropriate
+        barcodes+=line;
     }
     file.close();
     return true;
@@ -73,7 +88,15 @@ int main() {
         ans += getMinBarcodeinstructions(l);
     }
 
-    std::cout << "ans: " << ans << std::endl;
+    std::cout << "ans pt. 1: " << ans << std::endl;
+
+    std::string barcodes2;
+    if(!getDataPt2(barcodes2)) {
+        std::cout << "Error loading data" << std::endl;
+    }
+
+    ans = getMinBarcodeinstructions(barcodes2);
+    std::cout << "ans pt. 2: " << ans << std::endl;
     
 
     return 0;
