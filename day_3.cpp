@@ -9,7 +9,6 @@
 
 bool getData(std::vector<std::vector<char>>& sMap) {
     std::ifstream file("day_3_data.txt");
-    ; //squares map
 
     if(!file.is_open()) {
         std::cerr << "Error: Could not open file." << std::endl;
